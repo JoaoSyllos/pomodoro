@@ -1,0 +1,6 @@
+{
+  "name": "Pomodoro Focus Cycles",
+  "description": "A premium minimalist Apple-style Pomodoro timer that dynamically calculates optimal break times based on deep focus cycles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
