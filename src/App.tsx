@@ -355,9 +355,8 @@ export default function App() {
                     Quanto tempo você tem disponível?
                   </h2>
                   <p className="text-sm text-white/50 max-w-md">
-                    Selecione o tempo total disponível, pausas já inclusas.
-                    Distribuímos automaticamente os ciclos de foco profundo
-                    e descanso dentro desse período.
+                    Defina quanto tempo você quer focar. As pausas serão
+                    calculadas e adicionadas automaticamente ao total da sessão.
                   </p>
                 </div>
 
@@ -372,7 +371,7 @@ export default function App() {
                       </span>
                     </span>
                     <span className="text-xs font-semibold text-white/40 uppercase tracking-widest font-mono mt-1">
-                      Duração Total da Sessão
+                      Tempo de Foco Puro
                     </span>
                   </div>
 
@@ -482,29 +481,27 @@ export default function App() {
                       {/* Total Duration with rests */}
                       <div className="col-span-2 lg:col-span-1 flex flex-col gap-0.5 bg-white/5 p-2.5 rounded-xl border border-white/5">
                         <span className="text-white/40 font-mono text-[10px]">
-                          Duração Total
+                          Sessão Total
                         </span>
                         <span className="font-semibold text-white font-mono">
-                          {studyTime} minutos
+                          {cyclePreview.totalStudyMinutes} minutos
                         </span>
                       </div>
                     </div>
 
                     {/* Sequential Explanation text */}
                     <p className="text-xs text-white/50 leading-relaxed pt-2 border-t border-white/5">
-                      Seus {studyTime}m serão divididos em{" "}
-                      <span className="font-semibold text-white">
-                        {cyclePreview.calculatedBlocks
-                          .filter((b) => b.type === "FOCUS")
-                          .reduce((acc, b) => acc + b.durationMinutes, 0)}
-                        m de Foco Puro
-                      </span>{" "}
-                      e{" "}
+                      <span className="font-semibold text-white">{studyTime}m de Foco Puro</span>{" "}
+                      +{" "}
                       <span className="font-semibold text-[#007AFF]">
                         {cyclePreview.calculatedBlocks
                           .filter((b) => b.type !== "FOCUS")
                           .reduce((acc, b) => acc + b.durationMinutes, 0)}
-                        m de Descanso
+                        m de Pausas
+                      </span>{" "}
+                      ={" "}
+                      <span className="font-semibold text-emerald-400">
+                        {cyclePreview.totalStudyMinutes}m de Sessão Total
                       </span>{" "}
                       para consolidação das sinapses e regulação dopaminérgica.
                     </p>
